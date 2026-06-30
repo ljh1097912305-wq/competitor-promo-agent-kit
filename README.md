@@ -25,6 +25,7 @@ There is no universal one-click installer shared by every agent product. Agent S
 
 Tested integration targets:
 
+- Codex personal Skills plus local or remote MCP;
 - Claude custom Skill upload plus remote OAuth MCP;
 - Claude Code personal/project Skills plus local or remote MCP;
 - OpenClaw managed Skills plus local or Streamable HTTP MCP;
@@ -152,6 +153,14 @@ claude mcp add --transport http --scope user \
 
 Open `/mcp` inside Claude Code to complete OAuth. For a project-local Skill, use `--target claude-code-project`.
 
+## Codex
+
+```bash
+node ./src/cli.mjs install-skill --target codex
+```
+
+Codex users can also unzip the release file `capture-competitor-promotions-codex-skill-v0.2.0.zip` into `~/.codex/skills/`.
+
 ## OpenClaw
 
 ```bash
@@ -167,11 +176,8 @@ For local stdio, use [the stdio example](examples/mcp-configs/stdio.json) instea
 ## Other Agent Skills clients
 
 ```bash
-node ./src/cli.mjs install-skill --target codex
 node ./src/cli.mjs install-skill --path /custom/agent/skills
 ```
-
-Codex users can also unzip the release file `capture-competitor-promotions-codex-skill-v0.2.0.zip` into `~/.codex/skills/`.
 
 Connect the same remote MCP endpoint. If the agent supports neither Skills nor MCP, use [the reusable prompt](prompts/competitor-promotion-audit.md) with the CLI.
 
