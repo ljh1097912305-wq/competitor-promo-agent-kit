@@ -21,7 +21,7 @@
 
 不存在所有 Agent 通用的“一键安装格式”。本项目用三层兼容解决：Skill 负责工作方法，MCP 负责标准工具，CLI 负责兜底。
 
-当前适配目标包括 Claude 自定义 Skill、Claude Code、OpenClaw，以及通用 Agent Skills/MCP 客户端。
+当前适配目标包括 Codex、Claude 自定义 Skill、Claude Code、OpenClaw，以及通用 Agent Skills/MCP 客户端。
 
 ## 核心流程
 
@@ -126,6 +126,14 @@ claude mcp add --transport http --scope user \
 
 进入 Claude Code 后执行 `/mcp` 完成 OAuth。项目级安装使用 `--target claude-code-project`。
 
+## Codex 安装
+
+```bash
+node ./src/cli.mjs install-skill --target codex
+```
+
+Codex 也可直接把发布包 `capture-competitor-promotions-codex-skill-v0.2.0.zip` 解压到 `~/.codex/skills/`。
+
 ## OpenClaw／小龙虾安装
 
 ```bash
@@ -139,11 +147,8 @@ openclaw mcp doctor competitor-promotions --probe
 ## 其他 Agent
 
 ```bash
-node ./src/cli.mjs install-skill --target codex
 node ./src/cli.mjs install-skill --path /自定义/skills目录
 ```
-
-Codex 也可直接把发布包 `capture-competitor-promotions-codex-skill-v0.2.0.zip` 解压到 `~/.codex/skills/`。
 
 不支持 Skill 的平台只连接 MCP；Skill 和 MCP 都不支持时使用[通用提示词](prompts/competitor-promotion-audit.md)和 CLI。
 
