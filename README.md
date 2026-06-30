@@ -42,7 +42,38 @@ The server deliberately separates evidence collection from interpretation:
 
 It does not force a Prime Day or holiday association. The report uses the promotion actually visible on the latest captured official page.
 
-## Local install
+## One-command install
+
+For Codex, Claude Code, or OpenClaw running on macOS or Linux, paste the matching
+command into a terminal or ask the agent to run it:
+
+```bash
+# Codex
+curl -fsSL https://raw.githubusercontent.com/ljh1097912305-wq/competitor-promo-agent-kit/main/install.sh | bash -s -- codex
+
+# Claude Code
+curl -fsSL https://raw.githubusercontent.com/ljh1097912305-wq/competitor-promo-agent-kit/main/install.sh | bash -s -- claude-code
+
+# OpenClaw
+curl -fsSL https://raw.githubusercontent.com/ljh1097912305-wq/competitor-promo-agent-kit/main/install.sh | bash -s -- openclaw
+```
+
+Run only the line for the target agent. The installer:
+
+1. installs a private Node.js 22 runtime when the machine does not have one;
+2. downloads and verifies the `v0.3.0` runtime package;
+3. installs production dependencies and Playwright Chromium;
+4. installs the Agent Skill in the target's personal Skills directory;
+5. registers and probes the local stdio MCP server.
+
+Restart the agent or open a new session after the command finishes. Re-running
+the same command updates the installation in place.
+
+This path requires an agent with terminal execution. Claude web, Cowork, and
+other no-shell cloud clients still require a Skill upload plus a reachable
+remote MCP deployment.
+
+## Manual local install
 
 Requirements: Node.js 22+ and pnpm.
 
@@ -139,39 +170,38 @@ The remote Compose file adds Caddy for automatic TLS and keeps the MCP container
 
 Claude web, Cowork, and Claude Desktop:
 
-1. Upload the release file `capture-competitor-promotions-claude-skill.zip` in **Customize → Skills**.
+1. Upload the release file `capture-competitor-promotions-claude-skill-v0.3.0.zip` in **Customize → Skills**.
 2. Add `https://promo-mcp.example.com/mcp` as a custom connector.
 3. Complete the OAuth consent page using the deployment password.
 
 Claude Code:
 
 ```bash
-node ./src/cli.mjs install-skill --target claude-code-user
-claude mcp add --transport http --scope user \
-  competitor-promotions https://promo-mcp.example.com/mcp
+curl -fsSL https://raw.githubusercontent.com/ljh1097912305-wq/competitor-promo-agent-kit/main/install.sh | bash -s -- claude-code
 ```
 
-Open `/mcp` inside Claude Code to complete OAuth. For a project-local Skill, use `--target claude-code-project`.
+This installs both the personal Skill and a local MCP server. For a project-local
+Skill or a remote OAuth MCP deployment, use the manual setup above.
 
 ## Codex
 
 ```bash
-node ./src/cli.mjs install-skill --target codex
+curl -fsSL https://raw.githubusercontent.com/ljh1097912305-wq/competitor-promo-agent-kit/main/install.sh | bash -s -- codex
 ```
 
-Codex users can also unzip the release file `capture-competitor-promotions-codex-skill-v0.2.0.zip` into `~/.codex/skills/`.
+This installs the Skill in `~/.codex/skills/` and registers the local MCP server
+in Codex. The Skill-only release file is
+`capture-competitor-promotions-codex-skill-v0.3.0.zip`.
 
 ## OpenClaw
 
 ```bash
-node ./src/cli.mjs install-skill --target openclaw
-openclaw mcp set competitor-promotions \
-  '{"url":"https://promo-mcp.example.com/mcp","transport":"streamable-http","auth":"oauth","oauth":{"scope":"promo:audit"}}'
-openclaw mcp login competitor-promotions
-openclaw mcp doctor competitor-promotions --probe
+curl -fsSL https://raw.githubusercontent.com/ljh1097912305-wq/competitor-promo-agent-kit/main/install.sh | bash -s -- openclaw
 ```
 
-For local stdio, use [the stdio example](examples/mcp-configs/stdio.json) instead of remote OAuth.
+This installs the managed Skill, registers the local MCP server, and probes it
+before completion. For remote OAuth, use
+[the remote configuration example](examples/mcp-configs/openclaw-oauth.json).
 
 ## Other Agent Skills clients
 

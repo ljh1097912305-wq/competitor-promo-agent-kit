@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 
 import fs from "node:fs/promises";
+import os from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
@@ -13,6 +14,7 @@ import { createMcpServer } from "./mcp.mjs";
 import { buildPromotionReport } from "./report.mjs";
 import { parseCaptureRequest, parseReportRequest } from "./schemas.mjs";
 import { envFlag } from "./security.mjs";
+import { setupLocalAgent } from "./setup.mjs";
 
 const HELP = `
 ${PACKAGE_NAME} ${PACKAGE_VERSION}
@@ -22,6 +24,7 @@ Usage:
   promo-audit report  --input report.json  [--output ./data/report.xlsx]
   promo-audit mcp     [--data-dir ./data]
   promo-audit serve   [--host 127.0.0.1] [--port 3000] [--data-dir ./data]
+  promo-audit setup   --target codex|claude-code|openclaw [--data-dir ./data]
   promo-audit install-skill --target openclaw|codex|claude-code-user|claude-code-project
 
 Commands:
@@ -29,6 +32,7 @@ Commands:
   report   Build an Excel comparison table with screenshots embedded in brand rows.
   mcp      Start a local MCP server over stdio.
   serve    Start a stateless Streamable HTTP MCP server and artifact endpoint.
+  setup    Install the Skill and configure a local MCP server for one agent.
   install-skill  Install the bundled Agent Skill into a supported local agent.
 `.trim();
 
@@ -148,6 +152,20 @@ async function runInstallSkill(options) {
   process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
 }
 
+async function runSetup(options) {
+  const target = requireOption(options, "target");
+  const result = await setupLocalAgent({
+    target,
+    dataDir:
+      typeof options["data-dir"] === "string"
+        ? options["data-dir"]
+        : path.join(os.homedir(), ".local", "share", PACKAGE_NAME, "data"),
+    skillDestinationRoot:
+      typeof options["skill-root"] === "string" ? options["skill-root"] : undefined,
+  });
+  process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
+}
+
 export async function main(argv = process.argv.slice(2)) {
   const { command, options } = parseArgs(argv);
   if (!command || command === "help" || command === "--help" || options.help) {
@@ -162,6 +180,7 @@ export async function main(argv = process.argv.slice(2)) {
   if (command === "report") return runReport(options);
   if (command === "mcp") return runMcp(options);
   if (command === "serve") return runServe(options);
+  if (command === "setup") return runSetup(options);
   if (command === "install-skill") return runInstallSkill(options);
   throw new Error(`Unknown command: ${command}\n\n${HELP}`);
 }
