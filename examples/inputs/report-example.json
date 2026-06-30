@@ -1,0 +1,32 @@
+{
+  "title": "Competitor website promotion comparison",
+  "records": [
+    {
+      "brand": "Example Bikes",
+      "officialUrl": "https://example.com/",
+      "promotionName": "Summer Sale",
+      "mechanisms": [
+        "Discount on selected e-bikes"
+      ],
+      "discounts": [
+        "Save $500"
+      ],
+      "gifts": [],
+      "priceExamples": [
+        "Model A: $1,999 → $1,499"
+      ],
+      "promotionPeriod": "Ends July 5",
+      "promoCode": "",
+      "shipping": "Free shipping",
+      "evidenceScreenshots": [
+        "./screenshots/example-homepage.png"
+      ],
+      "evidencePages": [
+        "https://example.com/"
+      ],
+      "capturedAt": "2026-06-30T08:00:00.000Z",
+      "notes": "Replace this example with claims verified from the capture manifest."
+    }
+  ],
+  "filename": "competitor-promotion-comparison.xlsx"
+}

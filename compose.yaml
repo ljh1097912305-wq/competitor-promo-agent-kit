@@ -1,0 +1,22 @@
+services:
+  competitor-promo-mcp:
+    build: .
+    init: true
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      HOST: 0.0.0.0
+      PORT: 3000
+      DATA_DIR: /data
+      PUBLIC_BASE_URL: http://127.0.0.1:3000
+      MCP_API_KEY: ${MCP_API_KEY:-}
+      OAUTH_ENABLED: ${OAUTH_ENABLED:-0}
+      OAUTH_ADMIN_PASSWORD: ${OAUTH_ADMIN_PASSWORD:-}
+      OAUTH_ISSUER: ${OAUTH_ISSUER:-}
+      ALLOW_PRIVATE_NETWORK: ${ALLOW_PRIVATE_NETWORK:-0}
+      # Safe here because the published host port is bound to 127.0.0.1 above.
+      ALLOW_INSECURE_REMOTE: "1"
+    volumes:
+      - ./data:/data
+    shm_size: 1gb

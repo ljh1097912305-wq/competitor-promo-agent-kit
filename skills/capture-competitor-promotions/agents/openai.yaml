@@ -1,0 +1,4 @@
+interface:
+  display_name: "Competitor Promotion Audit"
+  short_description: "Capture official-site promotions and build an evidence-backed Excel comparison"
+  default_prompt: "Use $capture-competitor-promotions to capture the current promotions on these official competitor websites and create an Excel comparison with screenshots embedded in each brand row."

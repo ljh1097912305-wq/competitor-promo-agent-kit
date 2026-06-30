@@ -1,0 +1,39 @@
+services:
+  competitor-promo-mcp:
+    build: .
+    init: true
+    restart: unless-stopped
+    expose:
+      - "3000"
+    environment:
+      HOST: 0.0.0.0
+      PORT: 3000
+      DATA_DIR: /data
+      PUBLIC_BASE_URL: https://${DOMAIN:?Set DOMAIN to the public hostname}
+      OAUTH_ENABLED: "1"
+      OAUTH_ADMIN_PASSWORD: ${OAUTH_ADMIN_PASSWORD:?Set a password of at least 16 characters}
+      OAUTH_ISSUER: https://${DOMAIN:?Set DOMAIN to the public hostname}
+      TRUST_PROXY: "1"
+      ALLOW_PRIVATE_NETWORK: "0"
+    volumes:
+      - ./data:/data
+    shm_size: 1gb
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - competitor-promo-mcp
+    environment:
+      DOMAIN: ${DOMAIN:?Set DOMAIN to the public hostname}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:

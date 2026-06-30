@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "competitor-promotions": {
+      "command": "node",
+      "args": [
+        "/absolute/path/to/competitor-promo-agent-kit/src/cli.mjs",
+        "mcp",
+        "--data-dir",
+        "/absolute/path/to/promo-data"
+      ]
+    }
+  }
+}

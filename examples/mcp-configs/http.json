@@ -1,0 +1,8 @@
+{
+  "name": "competitor-promotions",
+  "transport": "streamable-http",
+  "url": "https://your-server.example/mcp",
+  "headers": {
+    "Authorization": "Bearer replace-with-your-api-key"
+  }
+}

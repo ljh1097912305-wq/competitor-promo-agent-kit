@@ -1,0 +1,35 @@
+{
+  "runName": "Current e-bike competitor promotions",
+  "brands": [
+    {
+      "brand": "Lectric",
+      "officialUrl": "https://lectricebikes.com/"
+    },
+    {
+      "brand": "Aventon",
+      "officialUrl": "https://www.aventon.com/"
+    },
+    {
+      "brand": "Heybike",
+      "officialUrl": "https://www.heybike.com/"
+    },
+    {
+      "brand": "Mokwheel",
+      "officialUrl": "https://www.mokwheel.com/"
+    },
+    {
+      "brand": "Ride1Up",
+      "officialUrl": "https://ride1up.com/"
+    },
+    {
+      "brand": "Himiway",
+      "officialUrl": "https://himiwaybike.com/"
+    }
+  ],
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "locale": "en-US",
+  "timeoutMs": 45000
+}
