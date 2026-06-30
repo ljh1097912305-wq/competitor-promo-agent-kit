@@ -1,5 +1,5 @@
 export const PACKAGE_NAME = "competitor-promo-agent-kit";
-export const PACKAGE_VERSION = "0.2.0";
+export const PACKAGE_VERSION = "0.3.0";
 export const MAX_SCREENSHOTS_PER_BRAND = 3;
 export const DEFAULT_VIEWPORT = Object.freeze({ width: 1440, height: 900 });
 export const DEFAULT_TIMEOUT_MS = 45_000;

@@ -32,7 +32,36 @@
 
 默认一张截图能证明就只保留一张，每品牌最多三张。
 
-## 本地运行
+## 一键安装
+
+Codex、Claude Code 和 OpenClaw／小龙虾用户，只需复制对应的一条命令到
+macOS 或 Linux 终端，也可以直接让具备终端能力的 Agent 执行：
+
+```bash
+# Codex
+curl -fsSL https://raw.githubusercontent.com/ljh1097912305-wq/competitor-promo-agent-kit/main/install.sh | bash -s -- codex
+
+# Claude Code
+curl -fsSL https://raw.githubusercontent.com/ljh1097912305-wq/competitor-promo-agent-kit/main/install.sh | bash -s -- claude-code
+
+# OpenClaw／小龙虾
+curl -fsSL https://raw.githubusercontent.com/ljh1097912305-wq/competitor-promo-agent-kit/main/install.sh | bash -s -- openclaw
+```
+
+只执行与自己 Agent 对应的一条。安装器会自动：
+
+1. 在缺少合适环境时安装项目私有的 Node.js 22；
+2. 下载并校验 `v0.3.0` 运行包；
+3. 安装生产依赖和 Playwright Chromium；
+4. 把 Skill 安装到对应 Agent 的个人 Skills 目录；
+5. 注册并探测本地 stdio MCP。
+
+命令完成后，重启 Agent 或新建会话即可使用。重复执行同一条命令会原地更新。
+
+该方式适用于拥有终端执行能力的本地或云端 Agent。Claude 网页版、Cowork
+等没有终端能力的平台无法执行安装脚本，仍需上传 Skill 并连接可访问的远程 MCP。
+
+## 手动本地运行
 
 需要 Node.js 22+ 和 pnpm：
 
@@ -112,37 +141,37 @@ docker compose -f compose.remote.yaml up --build -d
 
 Claude 网页版、Cowork、Claude Desktop：
 
-1. 在 **Customize → Skills** 上传发布包中的 `capture-competitor-promotions-claude-skill.zip`。
+1. 在 **Customize → Skills** 上传发布包中的 `capture-competitor-promotions-claude-skill-v0.3.0.zip`。
 2. 添加自定义 Connector：`https://promo-mcp.example.com/mcp`。
 3. 在 OAuth 授权页输入部署密码。
 
 Claude Code：
 
 ```bash
-node ./src/cli.mjs install-skill --target claude-code-user
-claude mcp add --transport http --scope user \
-  competitor-promotions https://promo-mcp.example.com/mcp
+curl -fsSL https://raw.githubusercontent.com/ljh1097912305-wq/competitor-promo-agent-kit/main/install.sh | bash -s -- claude-code
 ```
 
-进入 Claude Code 后执行 `/mcp` 完成 OAuth。项目级安装使用 `--target claude-code-project`。
+该命令会同时安装个人 Skill 和本地 MCP。项目级 Skill 或远程 OAuth MCP
+使用上面的手动配置方式。
 
 ## Codex 安装
 
 ```bash
-node ./src/cli.mjs install-skill --target codex
+curl -fsSL https://raw.githubusercontent.com/ljh1097912305-wq/competitor-promo-agent-kit/main/install.sh | bash -s -- codex
 ```
 
-Codex 也可直接把发布包 `capture-competitor-promotions-codex-skill-v0.2.0.zip` 解压到 `~/.codex/skills/`。
+该命令会把 Skill 安装到 `~/.codex/skills/`，并自动向 Codex 注册本地 MCP。
+只安装 Skill 时可使用发布包
+`capture-competitor-promotions-codex-skill-v0.3.0.zip`。
 
 ## OpenClaw／小龙虾安装
 
 ```bash
-node ./src/cli.mjs install-skill --target openclaw
-openclaw mcp set competitor-promotions \
-  '{"url":"https://promo-mcp.example.com/mcp","transport":"streamable-http","auth":"oauth","oauth":{"scope":"promo:audit"}}'
-openclaw mcp login competitor-promotions
-openclaw mcp doctor competitor-promotions --probe
+curl -fsSL https://raw.githubusercontent.com/ljh1097912305-wq/competitor-promo-agent-kit/main/install.sh | bash -s -- openclaw
 ```
+
+该命令会安装托管 Skill、注册本地 MCP，并在结束前完成连接探测。远程
+OAuth 接入使用[配置示例](examples/mcp-configs/openclaw-oauth.json)。
 
 ## 其他 Agent
 

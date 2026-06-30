@@ -1,6 +1,6 @@
 {
   "name": "competitor-promo-agent-kit",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Portable Agent Skill, CLI, and MCP server for evidence-backed competitor promotion audits.",
   "type": "module",
   "license": "MIT",
@@ -12,6 +12,7 @@
   },
   "files": [
     "bin",
+    "install.sh",
     "src",
     "skills",
     "prompts",
@@ -31,7 +32,7 @@
     "start": "node ./src/cli.mjs serve",
     "mcp": "node ./src/cli.mjs mcp",
     "test": "node --test",
-    "check": "node --check ./src/cli.mjs && node --check ./src/mcp.mjs && node --check ./src/http.mjs && node --check ./src/oauth.mjs && node --check ./src/install.mjs && node --check ./src/capture.mjs && node --check ./src/report.mjs"
+    "check": "node --check ./src/cli.mjs && node --check ./src/mcp.mjs && node --check ./src/http.mjs && node --check ./src/oauth.mjs && node --check ./src/install.mjs && node --check ./src/setup.mjs && node --check ./src/capture.mjs && node --check ./src/report.mjs && bash -n ./install.sh"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.29.0",
